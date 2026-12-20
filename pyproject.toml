@@ -1,0 +1,44 @@
+[build-system]
+requires = [
+    "setuptools>=68",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "BGCode"
+version = "0.2.4"
+description = "Adds bgcode support provided in PrusaSlicer version 2.7.0+"
+authors = [
+    { name = "jneilliii", email = "jneilliii+github@gmail.com" },
+]
+requires-python = ">=3.8,<4"
+dependencies = [
+    "pybgcode-jneilliii>=0.2.2",
+]
+dynamic = [
+    "license",
+]
+
+[project.entry-points."octoprint.plugin"]
+bgcode = "octoprint_bgcode"
+
+[project.urls]
+Homepage = "https://github.com/jneilliii/OctoPrint-BGCode"
+
+[project.optional-dependencies]
+develop = [
+    "go-task-bin",
+]
+
+[project.readme]
+file = "README.md"
+content-type = "text/markdown"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = [
+    "octoprint_bgcode",
+    "octoprint_bgcode.*",
+]
