@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "BGCode"
-version = "0.2.4"
+version = "0.2.5"
 description = "Adds bgcode support provided in PrusaSlicer version 2.7.0+"
 authors = [
     { name = "jneilliii", email = "jneilliii+github@gmail.com" },

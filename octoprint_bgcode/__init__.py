@@ -49,17 +49,6 @@ class BgcodePlugin(octoprint.plugin.SettingsPlugin
                 self._logger.debug(f"There was an error: {e}")
         return file_object
 
-    # ~~ Routes hook
-
-    def route_hook(self, server_routes, *args, **kwargs):
-        from octoprint.server.util.tornado import LargeResponseHandler, path_validation_factory
-        from octoprint.util import is_hidden_path
-        return [
-            (r"thumbnail/(.*)", LargeResponseHandler,
-             {'path': self.get_plugin_data_folder(), 'as_attachment': False, 'path_validation': path_validation_factory(
-                 lambda path: not is_hidden_path(path), status_code=404)})
-        ]
-
     # ~~ Softwareupdate hook
 
     def get_update_information(self):
@@ -100,6 +89,5 @@ def __plugin_load__():
         "octoprint.plugin.softwareupdate.check_config": __plugin_implementation__.get_update_information,
         "octoprint.filemanager.extension_tree": __plugin_implementation__.get_extension_tree,
         "octoprint.filemanager.preprocessor": (__plugin_implementation__.bgcode_upload, 1),
-        "octoprint.server.http.routes": __plugin_implementation__.route_hook,
         "octoprint.plugin.backup.additional_excludes": __plugin_implementation__.additional_excludes_hook
     }
